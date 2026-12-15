@@ -3018,7 +3018,7 @@
             </div>
             <div style="display:flex; gap:6px;">
               <button id="enableAllBtn" type="button" class="btn-ghost">全部啟用</button>
-              <button id="resetDefaultsBtn" type="button" class="btn-ghost">還原預設 26 家名單</button>
+              <button id="resetDefaultsBtn" type="button" class="btn-ghost">還原預設 25 家名單</button>
             </div>
           </div>
         </div>
@@ -3135,11 +3135,11 @@
       'use strict';
 
       /* =====================================================================
-       * 1. 常數設定、4 種交通方式與 26 家預設美食名單
+       * 1. 常數設定、4 種交通方式與 25 家預設美食名單
        * ===================================================================== */
-      var STORAGE_KEY = 'what_to_eat_plinko_v9';
-      var SOUND_KEY = 'what_to_eat_plinko_sound_v9';
-      var SHUFFLE_KEY = 'what_to_eat_plinko_shuffle_v9';
+      var STORAGE_KEY = 'what_to_eat_plinko_v10';
+      var SOUND_KEY = 'what_to_eat_plinko_sound_v10';
+      var SHUFFLE_KEY = 'what_to_eat_plinko_shuffle_v10';
       var GEMINI_KEY_STORAGE = 'what_to_eat_gemini_api_key_v1';
       var GEMINI_MODEL_STORAGE = 'what_to_eat_gemini_model_v1';
       var TEMPLE_RECENT_KEY = 'what_to_eat_temple_recent_v1';
@@ -3159,7 +3159,6 @@
         { name: '虎記雞肉飯', transport: '步行' },
         { name: '傳承牛肉麵', transport: '步行' },
         { name: '三川田', transport: '步行' },
-        { name: '蜥蜴咖哩', transport: '步行' },
         { name: '兩四韓館', transport: '步行' },
         { name: '正老頭炒飯', transport: '步行' },
         { name: '承記鍋貼', transport: '捷運' },
@@ -8914,7 +8913,7 @@
             if (pool.length < 8) addUnique(c);
           });
         } else {
-          // 未填心境：完全從未冷卻名單隨機抽 8 家，確保全部 26 家雨露均霑
+          // 未填心境：完全從未冷卻名單隨機抽 8 家，確保全部 25 家雨露均霑
           var source = fisherYatesShuffle(fresh).concat(cooled);
           for (var i = 0; i < source.length && pool.length < 8; i++) {
             addUnique(source[i]);
@@ -9623,7 +9622,7 @@
         state.pendingConfirm = null;
       }
 
-      /* ----- 資料持久化 (what_to_eat_plinko_v9) ----- */
+      /* ----- 資料持久化 (what_to_eat_plinko_v10) ----- */
       function sanitizeList(arr) {
         return arr
           .filter(function (item) {
@@ -9668,9 +9667,9 @@
         }
 
         try {
-          var rawV9 = localStorage.getItem(STORAGE_KEY);
-          if (rawV9 !== null) {
-            var parsed = JSON.parse(rawV9);
+          var rawV10 = localStorage.getItem(STORAGE_KEY);
+          if (rawV10 !== null) {
+            var parsed = JSON.parse(rawV10);
             if (Array.isArray(parsed)) {
               state.restaurants = sanitizeList(parsed);
               return;
@@ -10494,8 +10493,8 @@
 
       els.resetDefaultsBtn.addEventListener('click', function () {
         openConfirm(
-          '還原預設 26 家名單',
-          '這會將名單重設為預設的 26 家美食口袋名單，確定要還原嗎？',
+          '還原預設 25 家名單',
+          '這會將名單重設為預設的 25 家美食口袋名單，確定要還原嗎？',
           '確認還原',
           function () {
             state.restaurants = buildDefaultRestaurants();
@@ -10505,7 +10504,7 @@
             saveRestaurants();
             resetForm(true);
             renderAll(true);
-            showToast('已還原預設 26 家名單！', 'success');
+            showToast('已還原預設 25 家名單！', 'success');
           }
         );
       });
@@ -10568,7 +10567,7 @@
       els.exportBtn.addEventListener('click', function () {
         try {
           var payload = {
-            version: 9,
+            version: 10,
             exportedAt: new Date().toISOString(),
             restaurants: state.restaurants
           };
